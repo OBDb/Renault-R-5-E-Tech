@@ -1,0 +1,10 @@
+command_id: '743.220207'
+test_cases:
+- expected_values:
+    R5_743_0207_RAW: 0
+  response: '7630762020700000000'
+- expected_values:
+    R5_743_0207_RAW: 0
+  response: |-
+    7630762020700000000
+    7630762020700000000
