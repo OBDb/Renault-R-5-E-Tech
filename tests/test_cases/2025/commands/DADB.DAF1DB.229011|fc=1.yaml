@@ -1,0 +1,11 @@
+command_id: DADB.DAF1DB.229011|fc=1
+test_cases:
+- expected_values:
+    R5_COMPUTER_POWER_SUP: 14.39552
+  response: 18DAF1DB056290113995
+- expected_values:
+    R5_COMPUTER_POWER_SUP: 14.45118
+  response: 18DAF1DB0562901139CE
+- expected_values:
+    R5_COMPUTER_POWER_SUP: 14.50294
+  response: 18DAF1DB056290113A03

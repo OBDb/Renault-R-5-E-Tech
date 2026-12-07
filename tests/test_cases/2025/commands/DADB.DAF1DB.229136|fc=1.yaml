@@ -1,0 +1,11 @@
+command_id: DADB.DAF1DB.229136|fc=1
+test_cases:
+- expected_values:
+    R5_MODULE_T_NUMBER_6: 4
+  response: 18DAF1DB0562913602C0
+- expected_values:
+    R5_MODULE_T_NUMBER_6: 4.5625
+  response: 18DAF1DB0562913602C9
+- expected_values:
+    R5_MODULE_T_NUMBER_6: 5.4375
+  response: 18DAF1DB0562913602D7

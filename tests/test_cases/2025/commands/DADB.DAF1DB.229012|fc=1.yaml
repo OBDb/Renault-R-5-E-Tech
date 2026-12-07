@@ -1,0 +1,17 @@
+command_id: DADB.DAF1DB.229012|fc=1
+test_cases:
+- expected_values:
+    R5_TRACTION_BAT_T: 4
+  response: 18DAF1DB0562901202C0
+- expected_values:
+    R5_TRACTION_BAT_T: 4.0625
+  response: 18DAF1DB0562901202C1
+- expected_values:
+    R5_TRACTION_BAT_T: 4.125
+  response: 18DAF1DB0562901202C2
+- expected_values:
+    R5_TRACTION_BAT_T: 5.25
+  response: 18DAF1DB0562901202D4
+- expected_values:
+    R5_TRACTION_BAT_T: 5.4375
+  response: 18DAF1DB0562901202D7

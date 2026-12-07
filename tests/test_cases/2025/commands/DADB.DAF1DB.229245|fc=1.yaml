@@ -1,0 +1,14 @@
+command_id: DADB.DAF1DB.229245|fc=1
+test_cases:
+- expected_values:
+    R5_CUM_ENERGY: 10068.714
+  response: 18DAF1DB076292450099A2EA
+- expected_values:
+    R5_CUM_ENERGY: 10068.734
+  response: 18DAF1DB076292450099A2FE
+- expected_values:
+    R5_CUM_ENERGY: 10068.746
+  response: 18DAF1DB076292450099A30A
+- expected_values:
+    R5_CUM_ENERGY: 10070.575
+  response: 18DAF1DB076292450099AA2F

@@ -1,0 +1,20 @@
+command_id: DADB.DAF1DB.22913A|fc=1
+test_cases:
+- expected_values:
+    R5_MODULE_T_NUMBER_10: 4
+  response: 18DAF1DB0562913A02C0
+- expected_values:
+    R5_MODULE_T_NUMBER_10: 4.1875
+  response: 18DAF1DB0562913A02C3
+- expected_values:
+    R5_MODULE_T_NUMBER_10: 4.25
+  response: 18DAF1DB0562913A02C4
+- expected_values:
+    R5_MODULE_T_NUMBER_10: 4.4375
+  response: 18DAF1DB0562913A02C7
+- expected_values:
+    R5_MODULE_T_NUMBER_10: 5.4375
+  response: 18DAF1DB0562913A02D7
+- expected_values:
+    R5_MODULE_T_NUMBER_10: 6.4375
+  response: 18DAF1DB0562913A02E7
