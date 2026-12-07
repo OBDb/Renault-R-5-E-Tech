@@ -6,3 +6,6 @@ test_cases:
 - expected_values:
     R5_BAT_CELL_V_NO_4: 3.8916
   response: 18DAF1DB056290240F91
+- expected_values:
+    R5_BAT_CELL_V_NO_4: 4.07324
+  response: 18DAF1DB05629024104B

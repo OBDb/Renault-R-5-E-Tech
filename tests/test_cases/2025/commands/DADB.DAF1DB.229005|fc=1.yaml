@@ -6,3 +6,6 @@ test_cases:
 - expected_values:
     R5_OPEN_CIRCUIT_V: 35.82
   response: 18DAF1DB056290050DFE
+- expected_values:
+    R5_OPEN_CIRCUIT_V: 37.5
+  response: 18DAF1DB056290050EA6
