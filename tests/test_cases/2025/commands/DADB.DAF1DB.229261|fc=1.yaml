@@ -1,0 +1,26 @@
+command_id: DADB.DAF1DB.229261|fc=1
+test_cases:
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 790000
+  response: 18DAF1DB066292610C0DF0
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 790001
+  response: 18DAF1DB066292610C0DF1
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 790002
+  response: 18DAF1DB066292610C0DF2
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 790003
+  response: 18DAF1DB066292610C0DF3
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 790004
+  response: 18DAF1DB066292610C0DF4
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 790005
+  response: 18DAF1DB066292610C0DF5
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 790026
+  response: 18DAF1DB066292610C0E0A
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 790027
+  response: 18DAF1DB066292610C0E0B

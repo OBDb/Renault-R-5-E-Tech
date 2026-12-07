@@ -1,0 +1,5 @@
+command_id: DADB.DAF1DB.2291CF|fc=1
+test_cases:
+- expected_values:
+    R5_TRACTION_BAT_TOT: 42030
+  response: 18DAF1DB076291CF801485C0

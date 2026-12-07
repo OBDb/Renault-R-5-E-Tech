@@ -1,0 +1,8 @@
+command_id: DADB.DAF1DB.229009|fc=1
+test_cases:
+- expected_values:
+    R5_LOWEST_CELL_V_LEVEL: 3.82617
+  response: 18DAF1DB056290090F4E
+- expected_values:
+    R5_LOWEST_CELL_V_LEVEL: 3.88867
+  response: 18DAF1DB056290090F8E

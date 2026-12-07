@@ -1,0 +1,23 @@
+command_id: DADB.DAF1DB.229224|fc=1
+test_cases:
+- expected_values:
+    R5_BUSBAR_V_NO_4: 0.00293
+  response: 18DAF1DB056292240003
+- expected_values:
+    R5_BUSBAR_V_NO_4: 0.00391
+  response: 18DAF1DB056292240004
+- expected_values:
+    R5_BUSBAR_V_NO_4: 0.00488
+  response: 18DAF1DB056292240005
+- expected_values:
+    R5_BUSBAR_V_NO_4: 0.00586
+  response: 18DAF1DB056292240006
+- expected_values:
+    R5_BUSBAR_V_NO_4: 0.00684
+  response: 18DAF1DB056292240007
+- expected_values:
+    R5_BUSBAR_V_NO_4: 0.00781
+  response: 18DAF1DB056292240008
+- expected_values:
+    R5_BUSBAR_V_NO_4: 0.01563
+  response: 18DAF1DB056292240010

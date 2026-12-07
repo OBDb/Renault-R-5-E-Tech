@@ -3,3 +3,6 @@ test_cases:
 - expected_values:
     RUNTM: 1411
   response: 18DAF1DD04411F0583
+- expected_values:
+    RUNTM: 1615
+  response: 18DAF1DD04411F064F

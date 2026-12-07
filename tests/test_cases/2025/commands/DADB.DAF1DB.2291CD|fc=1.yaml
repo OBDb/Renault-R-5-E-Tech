@@ -1,0 +1,20 @@
+command_id: DADB.DAF1DB.2291CD|fc=1
+test_cases:
+- expected_values:
+    R5_TRACTION_BAT_INPUT_T: 6
+  response: 18DAF1DB056291CD02E0
+- expected_values:
+    R5_TRACTION_BAT_INPUT_T: 6.75
+  response: 18DAF1DB056291CD02EC
+- expected_values:
+    R5_TRACTION_BAT_INPUT_T: 6.9375
+  response: 18DAF1DB056291CD02EF
+- expected_values:
+    R5_TRACTION_BAT_INPUT_T: 7.9375
+  response: 18DAF1DB056291CD02FF
+- expected_values:
+    R5_TRACTION_BAT_INPUT_T: 10
+  response: 18DAF1DB056291CD0320
+- expected_values:
+    R5_TRACTION_BAT_INPUT_T: 11
+  response: 18DAF1DB056291CD0330

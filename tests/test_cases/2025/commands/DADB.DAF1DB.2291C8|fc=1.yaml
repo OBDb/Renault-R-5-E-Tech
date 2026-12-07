@@ -1,0 +1,32 @@
+command_id: DADB.DAF1DB.2291C8|fc=1
+test_cases:
+- expected_values:
+    R5_DC_BAT_CAP: 26.535
+  response: 18DAF1DB066291C80067A7
+- expected_values:
+    R5_DC_BAT_CAP: 26.569
+  response: 18DAF1DB066291C80067C9
+- expected_values:
+    R5_DC_BAT_CAP: 27.933
+  response: 18DAF1DB066291C8006D1D
+- expected_values:
+    R5_DC_BAT_CAP: 27.97
+  response: 18DAF1DB066291C8006D42
+- expected_values:
+    R5_DC_BAT_CAP: 28.075
+  response: 18DAF1DB066291C8006DAB
+- expected_values:
+    R5_DC_BAT_CAP: 28.145
+  response: 18DAF1DB066291C8006DF1
+- expected_values:
+    R5_DC_BAT_CAP: 28.179
+  response: 18DAF1DB066291C8006E13
+- expected_values:
+    R5_DC_BAT_CAP: 28.216
+  response: 18DAF1DB066291C8006E38
+- expected_values:
+    R5_DC_BAT_CAP: 28.25
+  response: 18DAF1DB066291C8006E5A
+- expected_values:
+    R5_DC_BAT_CAP: 28.287
+  response: 18DAF1DB066291C8006E7F

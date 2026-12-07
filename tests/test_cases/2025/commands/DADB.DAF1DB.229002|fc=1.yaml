@@ -1,0 +1,29 @@
+command_id: DADB.DAF1DB.229002|fc=1
+test_cases:
+- expected_values:
+    R5_DC_BAT_ST_CHG: 55.43
+  response: 18DAF1DB0562900215A7
+- expected_values:
+    R5_DC_BAT_ST_CHG: 55.5
+  response: 18DAF1DB0562900215AE
+- expected_values:
+    R5_DC_BAT_ST_CHG: 58.54
+  response: 18DAF1DB0562900216DE
+- expected_values:
+    R5_DC_BAT_ST_CHG: 58.62
+  response: 18DAF1DB0562900216E6
+- expected_values:
+    R5_DC_BAT_ST_CHG: 58.77
+  response: 18DAF1DB0562900216F5
+- expected_values:
+    R5_DC_BAT_ST_CHG: 58.91
+  response: 18DAF1DB056290021703
+- expected_values:
+    R5_DC_BAT_ST_CHG: 58.98
+  response: 18DAF1DB05629002170A
+- expected_values:
+    R5_DC_BAT_ST_CHG: 59.13
+  response: 18DAF1DB056290021719
+- expected_values:
+    R5_DC_BAT_ST_CHG: 59.2
+  response: 18DAF1DB056290021720
