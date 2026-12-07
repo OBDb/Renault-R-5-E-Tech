@@ -4,29 +4,8 @@ test_cases:
     R5_BAT_CELL_V_NO_24: 3.82813
   response: 18DAF1DB056290380F50
 - expected_values:
-    R5_BAT_CELL_V_NO_24: 3.84766
-  response: 18DAF1DB056290380F64
-- expected_values:
-    R5_BAT_CELL_V_NO_24: 3.84863
-  response: 18DAF1DB056290380F65
-- expected_values:
-    R5_BAT_CELL_V_NO_24: 3.86719
-  response: 18DAF1DB056290380F78
-- expected_values:
-    R5_BAT_CELL_V_NO_24: 3.86817
-  response: 18DAF1DB056290380F79
-- expected_values:
-    R5_BAT_CELL_V_NO_24: 3.87012
-  response: 18DAF1DB056290380F7B
-- expected_values:
-    R5_BAT_CELL_V_NO_24: 3.875
-  response: 18DAF1DB056290380F80
-- expected_values:
-    R5_BAT_CELL_V_NO_24: 3.88281
-  response: 18DAF1DB056290380F88
-- expected_values:
-    R5_BAT_CELL_V_NO_24: 3.88965
-  response: 18DAF1DB056290380F8F
-- expected_values:
     R5_BAT_CELL_V_NO_24: 3.89649
   response: 18DAF1DB056290380F96
+- expected_values:
+    R5_BAT_CELL_V_NO_24: 4.06446
+  response: 18DAF1DB056290381042

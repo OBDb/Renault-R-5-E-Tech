@@ -4,8 +4,5 @@ test_cases:
     R5_TRACTION_BAT_SOC: 61.04
   response: 18DAF1DB056290011904
 - expected_values:
-    R5_TRACTION_BAT_SOC: 63.72
-  response: 18DAF1DB056290011A10
-- expected_values:
-    R5_TRACTION_BAT_SOC: 64.28
-  response: 18DAF1DB056290011A48
+    R5_TRACTION_BAT_SOC: 80.53
+  response: 18DAF1DB0562900120A1

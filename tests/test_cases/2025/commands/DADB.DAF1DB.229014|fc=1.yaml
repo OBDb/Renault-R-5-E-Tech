@@ -9,3 +9,6 @@ test_cases:
 - expected_values:
     R5_TRACTION_BAT_MAX_T: 6.4375
   response: 18DAF1DB0562901402E7
+- expected_values:
+    R5_TRACTION_BAT_MAX_T: 11
+  response: 18DAF1DB056290140330

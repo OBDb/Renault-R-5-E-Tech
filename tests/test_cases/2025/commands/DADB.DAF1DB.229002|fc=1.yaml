@@ -27,3 +27,6 @@ test_cases:
 - expected_values:
     R5_DC_BAT_ST_CHG: 59.2
   response: 18DAF1DB056290021720
+- expected_values:
+    R5_DC_BAT_ST_CHG: 78.86
+  response: 18DAF1DB056290021ECE

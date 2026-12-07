@@ -6,3 +6,6 @@ test_cases:
 - expected_values:
     R5_LOWEST_CELL_V_LEVEL: 3.88867
   response: 18DAF1DB056290090F8E
+- expected_values:
+    R5_LOWEST_CELL_V_LEVEL: 4.06934
+  response: 18DAF1DB056290091047

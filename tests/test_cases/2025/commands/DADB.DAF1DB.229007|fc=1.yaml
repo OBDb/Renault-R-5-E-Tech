@@ -6,3 +6,6 @@ test_cases:
 - expected_values:
     R5_HIGHEST_CELL_V_LEVEL: 3.89746
   response: 18DAF1DB056290070F97
+- expected_values:
+    R5_HIGHEST_CELL_V_LEVEL: 4.0791
+  response: 18DAF1DB056290071051
