@@ -943,6 +943,7 @@
   ]}
 ],
 "signalGroups": [
-  {"id": "R5_CELLS_V", "path": "Battery.Cells", "matchingRegex": "R5_BAT_(CELL_V_NO_\\d+)", "name": "Cell voltages", "suggestedMetricGroup": "batteryModulesVoltage"}
+  {"id": "R5_CELLS_V",   "path": "Battery.Cells",   "matchingRegex": "R5_BAT_(CELL_V_NO_\\d+)",   "name": "Cell voltages",       "suggestedMetricGroup": "batteryModulesVoltage"},
+  {"id": "R5_MODULES_T", "path": "Battery.Modules", "matchingRegex": "R5_MODULE_T_NUMBER_(\\d+)", "name": "Module temperatures"}
 ]
 }
