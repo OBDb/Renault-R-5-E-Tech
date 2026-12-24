@@ -96,6 +96,145 @@
   "signals": [
     {"id": "R5_FLI_DISPLAYED", "path": "Fuel", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "liters" }, "name": "Fuel level displayed"}
   ]},
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4B00"}, "freq": 1,
+  "signals": [
+    {"id": "R5_WHEEL_FL", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"}
+  ]},
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4B01"}, "freq": 1,
+  "signals": [
+    {"id": "R5_WHEEL_FR", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Front right wheel speed"}
+  ]},
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4B02"}, "freq": 1,
+  "signals": [
+    {"id": "R5_WHEEL_RL", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"}
+  ]},
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4B03"}, "freq": 1,
+  "signals": [
+    {"id": "R5_WHEEL_RR", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
+  ]},
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4B07"}, "freq": 1,
+  "signals": [
+    {"id": "R5_ACCEL_ESC", "path": "Movement", "fmt": { "len": 8, "max": 12.8, "min": -12.7, "div": 10, "add": -12.7, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration, brake module", "description": "Probable. An accelerometer, so the slope of the road counts. Its zero is slightly off."}
+  ]},
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4B0E"}, "freq": 1,
+  "signals": [
+    {"id": "R5_BRAKE_P", "path": "Brakes", "fmt": { "len": 8, "max": 127, "min": -128, "sign": true, "unit": "bars" }, "name": "Brake pressure", "description": "Probable. The scale comes from CanZE for the Zoe and was not checked against a pressure."}
+  ]},
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4B11"}, "freq": 1,
+  "signals": [
+    {"id": "R5_BRAKE_PEDAL_ESC", "path": "Brakes", "name": "Brake pedal state, brake module", "description": "Probable, few readings. The unavailable state comes from CanZE for the Zoe.", "fmt": {"len": 8, "map": {
+          "0":   { "description": "Released",    "value": "RELEASED" },
+          "1":   { "description": "Pressed",     "value": "PRESSED" },
+          "255": { "description": "Unavailable", "value": "UNAVAILABLE" }
+        }}
+    }
+  ]},
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4C21"}, "freq": 3600,
+  "signals": [
+    {"id": "R5_TP_CAL_DIST", "path": "Tires", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance since tire calibration", "description": "Restarts from zero when the tire pressure calibration is reset from the screen of the car."}
+  ]},
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4D11"}, "freq": 10,
+  "signals": [
+    {"id": "R5_EPB_STATE", "path": "Brakes", "name": "Parking brake state, brake module", "fmt": {"len": 8, "map": {
+          "2": { "description": "Applied",  "value": "APPLIED" },
+          "3": { "description": "Released", "value": "RELEASED" }
+        }}
+    }
+  ]},
+{ "hdr": "DA98", "rax": "DAF198", "fcm1": true, "dbg": true, "cmd": {"22": "301B"}, "freq": 30,
+  "signals": [
+    {"id": "R5_COOLANT_T", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Battery coolant temperature, thermal module", "description": "Probable. Agrees with the coolant temperature of the battery controller, at a few moments only."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "011B"}, "freq": 3600,
+  "signals": [
+    {"id": "R5_T_READY_STOP", "path": "Stats", "fmt": {"bix": 2, "len": 30, "max": 2147483646, "mul": 2, "unit": "seconds" }, "name": "Time ready to drive at standstill, total", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "011D"}, "freq": 3600,
+  "signals": [
+    {"id": "R5_T_READY", "path": "Stats", "fmt": {"bix": 2, "len": 30, "max": 2147483646, "mul": 2, "unit": "seconds" }, "name": "Time ready to drive, total", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "012B"}, "freq": 30,
+  "signals": [
+    {"id": "R5_DCDC_V_SET", "path": "Electrical", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "volts" }, "name": "14 V converter voltage setpoint", "description": "Role deduced from its behavior: the output voltage follows it."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "012C"}, "freq": 5,
+  "signals": [
+    {"id": "R5_WAKE_STATE", "path": "Control", "name": "Vehicle wake state", "description": "Several other reads of this module are not valid while it is asleep.", "fmt": {"len": 8, "map": {
+          "0": { "description": "Asleep",         "value": "ASLEEP" },
+          "1": { "description": "Awake",          "value": "AWAKE" },
+          "3": { "description": "Ready to drive", "value": "READY" }
+        }}
+    }
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "01BA"}, "freq": 5,
+  "signals": [
+    {"id": "R5_READY", "path": "Control", "fmt": { "len": 8, "max": 1, "unit": "noyes" }, "name": "Ready to drive"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "01DE"}, "freq": 5,
+  "signals": [
+    {"id": "R5_MOTOR_TRQ_MAX", "path": "Drivetrain", "fmt": { "len": 16, "max": 1023.96875, "min": -1024, "div": 32, "add": -1024, "unit": "newtonMeters" }, "name": "Motor torque limit"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "01E8"}, "freq": 5,
+  "signals": [
+    {"id": "R5_IGNITION", "path": "Control", "fmt": { "len": 8, "max": 1, "unit": "offon" }, "name": "Ignition"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "01F3"}, "freq": 1,
+  "signals": [
+    {"id": "R5_BRAKE_PEDAL", "path": "Brakes", "fmt": { "len": 8, "max": 1, "unit": "noyes" }, "name": "Brake pedal pressed", "description": "Reads 1 while the module is asleep."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "01F5"}, "freq": 0.5,
+  "signals": [
+    {"id": "R5_ACCEL_PEDAL", "path": "Control", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "percent" }, "name": "Accelerator pedal position", "description": "Probable. The full travel of the pedal was not read, so the scale is extrapolated."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "026C"}, "freq": 2,
+  "signals": [
+    {"id": "R5_MOTOR_TRQ_2", "path": "Drivetrain", "fmt": { "len": 16, "max": 4553.5, "min": -2000, "div": 10, "add": -2000, "unit": "newtonMeters" }, "name": "Motor torque, second reading", "description": "Probable. Follows the motor torque at the same scale."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "02A1"}, "freq": 2,
+  "signals": [
+    {"id": "R5_ACCEL_TRQ", "path": "Drivetrain", "fmt": { "len": 16, "max": 4553.5, "min": -2000, "div": 10, "add": -2000, "unit": "newtonMeters" }, "name": "Torque requested by the accelerator", "description": "Probable. May keep an old value at standstill."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "02A3"}, "freq": 0.5,
+  "signals": [
+    {"id": "R5_MOTOR_TRQ", "path": "Drivetrain", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Motor torque", "description": "Negative when regenerating."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "02BD"}, "freq": 30,
+  "signals": [
+    {"id": "R5_OUTSIDE_T_FINE", "path": "Climate", "fmt": { "len": 16, "max": 205, "min": -60, "mul": 265, "div": 65535, "add": -60, "unit": "celsius" }, "name": "Outside temperature, fine", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "02C6"}, "freq": 5,
+  "signals": [
+    {"id": "R5_LIMITER", "path": "Cruise control", "fmt": { "len": 8, "max": 1, "unit": "offon" }, "name": "Speed limiter"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "02D2"}, "freq": 5,
+  "signals": [
+    {"id": "R5_HAZARDS", "path": "Lights", "fmt": { "len": 8, "max": 1, "unit": "offon" }, "name": "Hazard lights"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "031E"}, "freq": 5,
+  "signals": [
+    {"id": "R5_BELT_DRIVER", "path": "Seatbelts", "name": "Driver seat belt", "description": "The state with the door open is less certain.", "fmt": {"len": 8, "map": {
+          "0": { "description": "Fastened",              "value": "FASTENED" },
+          "1": { "description": "Unfastened",            "value": "UNFASTENED" },
+          "2": { "description": "Unfastened, door open", "value": "UNFASTENED_DOOR_OPEN" }
+        }}
+    }
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "034C"}, "freq": 5,
+  "signals": [
+    {"id": "R5_DOOR_FL", "path": "Doors", "fmt": { "len": 8, "max": 1, "unit": "noyes" }, "name": "Driver door open"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "038E"}, "freq": 30,
+  "signals": [
+    {"id": "R5_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilopascal" }, "name": "Atmospheric pressure", "suggestedMetric": "barometricPressure", "description": "Probable. Falls as the altitude rises, but by less than expected."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "0394"}, "freq": 1,
+  "signals": [
+    {"id": "R5_VSS_DISP", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed, displayed", "description": "Never reads below 20 km/h, even at standstill."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "0432"}, "freq": 3600,
+  "signals": [
+    {"id": "R5_T_TRACTION", "path": "Stats", "fmt": { "len": 32, "max": 2147483647, "min": -2147483648, "add": -2147483648, "unit": "seconds" }, "name": "Time in traction", "description": "Probable. Counted from 0x80000000. This zero was checked on a neighboring counter only and is assumed here."}
+  ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "2003"}, "freq": 0.25,
   "signals": [
     {"id": "R5_VSS", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
@@ -107,6 +246,115 @@
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "21CC"}, "freq": 1,
   "signals": [
     {"id": "R5_DC_BAT_CURRENT", "path": "Battery", "fmt": { "len": 16, "max": 500, "min": -15883, "mul": -1, "div": 4, "add": 500, "unit": "amps" }, "name": "DC battery current"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "304C"}, "freq": 15,
+  "signals": [
+    {"id": "R5_AC_INLET_T1", "path": "Battery.Charging", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "AC inlet temperature 1", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "3056"}, "freq": 5,
+  "signals": [
+    {"id": "R5_CHG_STATE", "path": "Battery.Charging", "name": "Charge state", "description": "What tells the two plugged-in states apart is not established.", "fmt": {"len": 8, "map": {
+          "0": { "description": "No session",               "value": "NONE" },
+          "5": { "description": "Charging",                 "value": "CHARGING" },
+          "8": { "description": "Plugged in, not charging", "value": "WAITING" },
+          "9": { "description": "Plugged in, not charging", "value": "WAITING_2" }
+        }}
+    }
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "3058"}, "freq": 10,
+  "signals": [
+    {"id": "R5_CHG_FLAP", "path": "Battery.Charging", "fmt": { "len": 8, "max": 1, "unit": "noyes" }, "name": "Charge flap open", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "305F"}, "freq": 60,
+  "signals": [
+    {"id": "R5_CHG_E_SINCE_RESET", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "kilowattHours" }, "name": "Energy charged since last reset", "description": "Whole kilowatt-hours. Restarts from zero at times, perhaps when the trouble codes are cleared."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "3066"}, "freq": 0.5,
+  "signals": [
+    {"id": "R5_DRIVER_TRQ", "path": "Drivetrain", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Torque requested by the driver"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "309B"}, "freq": 5,
+  "signals": [
+    {"id": "R5_GEAR_ENGAGED", "path": "Drivetrain", "fmt": { "len": 8, "max": 1, "unit": "noyes" }, "name": "Drive or reverse engaged"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "30A2"}, "freq": 5,
+  "signals": [
+    {"id": "R5_CHG_PROGRESS", "path": "Battery.Charging", "name": "Charge progress", "description": "Probable. The meaning of state 6 is not settled.", "fmt": {"len": 8, "map": {
+          "0": { "description": "No session",              "value": "NONE" },
+          "1": { "description": "Waiting for the timer",   "value": "WAITING" },
+          "2": { "description": "Finished",                "value": "FINISHED" },
+          "3": { "description": "Charging",                "value": "CHARGING" },
+          "6": { "description": "Flap open, no plug seen", "value": "FLAP_OPEN" }
+        }}
+    }
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "30AF"}, "freq": 5,
+  "signals": [
+    {"id": "R5_TRACTION_P_MAX", "path": "Drivetrain", "fmt": { "len": 32, "max": 4294967295, "unit": "watts" }, "name": "Traction power limit", "description": "Reads 100 when the car is not ready to drive."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "30B1"}, "freq": 1,
+  "signals": [
+    {"id": "R5_MOTOR_P", "path": "Drivetrain", "fmt": { "len": 32, "max": 2147483647, "min": -2147483648, "sign": true, "unit": "watts" }, "name": "Motor mechanical power", "description": "Probable. Reads 100 at rest, not 0."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "30B7"}, "freq": 5,
+  "signals": [
+    {"id": "R5_THERMAL_P", "path": "Climate", "fmt": { "len": 16, "max": 15728.4, "mul": 0.24, "unit": "watts" }, "name": "Thermal circuit power", "description": "Probable. Climate compressor and battery heating together."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "30CF"}, "freq": 3600,
+  "signals": [
+    {"id": "R5_CHG_DC_CNT", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "DC fast charges started, count", "description": "Probable, checked on few events."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "30D3"}, "freq": 3600,
+  "signals": [
+    {"id": "R5_CHG_CNT", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Charges longer than five minutes, count", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "30DC"}, "freq": 0.5,
+  "signals": [
+    {"id": "R5_MOTOR_RPM", "path": "Drivetrain", "fmt": { "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "rpm" }, "name": "Motor speed"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "31B3"}, "freq": 5,
+  "signals": [
+    {"id": "R5_COMP_P", "path": "Climate", "fmt": { "len": 16, "max": 655350, "mul": 10, "unit": "watts" }, "name": "Climate compressor power", "description": "Scale checked at moderate power only."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "31D8"}, "freq": 3600,
+  "signals": [
+    {"id": "R5_START_CNT", "path": "Stats", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Ready-to-drive starts, count", "description": "Probable, checked on few events."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "501E"}, "freq": 15,
+  "signals": [
+    {"id": "R5_AC_INLET_T2", "path": "Battery.Charging", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "AC inlet temperature 2", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "501F"}, "freq": 15,
+  "signals": [
+    {"id": "R5_AC_INLET_T3", "path": "Battery.Charging", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "AC inlet temperature 3", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "5023"}, "freq": 5,
+  "signals": [
+    {"id": "R5_CHG_DC_A", "path": "Battery.Charging", "fmt": { "len": 16, "max": 4553.5, "min": -2000, "div": 10, "add": -2000, "unit": "amps" }, "name": "DC station current"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "5025"}, "freq": 15,
+  "signals": [
+    {"id": "R5_DC_INLET_T1", "path": "Battery.Charging", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "DC inlet temperature 1", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "5026"}, "freq": 15,
+  "signals": [
+    {"id": "R5_DC_INLET_T2", "path": "Battery.Charging", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "DC inlet temperature 2", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "5027"}, "freq": 15,
+  "signals": [
+    {"id": "R5_DC_INLET_T3", "path": "Battery.Charging", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "DC inlet temperature 3", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "5028"}, "freq": 5,
+  "signals": [
+    {"id": "R5_CHG_DC_A_MAX", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "amps" }, "name": "DC charge current limit", "description": "Probably a limit: equals the available power divided by the pack voltage. Keeps its last value for a moment after unplugging."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "502D"}, "freq": 5,
+  "signals": [
+    {"id": "R5_CHG_P_AVAIL", "path": "Battery.Charging", "fmt": { "len": 16, "max": 3276.75, "div": 20, "unit": "kilowatts" }, "name": "Power available for the charge", "description": "Probable."}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "E187"}, "freq": 5,
+  "signals": [
+    {"id": "R5_PILOT_DUTY", "path": "Battery.Charging", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "percent" }, "name": "Charging pilot duty cycle", "description": "Reads 100 once a DC charge is over with the plug still in, which is not an offer of current."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9001"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
@@ -626,6 +874,22 @@
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_12", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 12"}
   ]},
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91B9"}, "freq": 60,
+  "signals": [
+    {"id": "R5_HVBAT_SOC_MIN", "path": "Battery", "fmt": { "len": 16, "max": 652.35, "min": -3, "div": 100, "add": -3, "unit": "percent" }, "name": "State of charge, battery controller, lower bound", "description": "Lower bound of DADB 229001."}
+  ]},
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91BA"}, "freq": 60,
+  "signals": [
+    {"id": "R5_HVBAT_SOC_MAX", "path": "Battery", "fmt": { "len": 16, "max": 652.35, "min": -3, "div": 100, "add": -3, "unit": "percent" }, "name": "State of charge, battery controller, upper bound", "description": "Upper bound of DADB 229001."}
+  ]},
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91C6"}, "freq": 60,
+  "signals": [
+    {"id": "R5_HVBAT_R_CHG", "path": "Battery", "fmt": { "len": 16, "max": 16383.75, "div": 4, "unit": "milliohms" }, "name": "Internal resistance, charging", "description": "Scale and direction come from CanZE for the Zoe. The logs only hold the scale within about 30 %."}
+  ]},
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91C7"}, "freq": 60,
+  "signals": [
+    {"id": "R5_HVBAT_R_DCHG", "path": "Battery", "fmt": { "len": 16, "max": 16383.75, "div": 4, "unit": "milliohms" }, "name": "Internal resistance, discharging", "description": "Scale and direction come from CanZE for the Zoe. The logs only hold the scale within about 30 %."}
+  ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91C8"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_DC_BAT_CAP", "path": "Battery", "fmt": { "len": 24, "max": 16777, "div": 1000, "unit": "kilowattHours" }, "name": "DC battery capacity"}
@@ -672,6 +936,10 @@
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F7"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_INTERLOCK", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery interlock"}
+  ]},
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "9215"}, "freq": 300,
+  "signals": [
+    {"id": "R5_HVBAT_CHG_CNT", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Charge counter, battery controller", "description": "Goes up at the end of a charge. What it counts exactly is not established."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
@@ -932,6 +1200,50 @@
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "F1A0"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_FAULT_FINDING", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Fault finding version"}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "3004"}, "freq": 5,
+  "signals": [
+    {"id": "R5_DCDC_V", "path": "Electrical", "fmt": { "len": 16, "max": 65.535, "div": 1000, "unit": "volts" }, "name": "14 V converter output voltage"}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "3005"}, "freq": 5,
+  "signals": [
+    {"id": "R5_DCDC_A", "path": "Electrical", "fmt": { "len": 16, "max": 3276.75, "div": 20, "unit": "amps" }, "name": "14 V converter output current"}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "3013"}, "freq": 5,
+  "signals": [
+    {"id": "R5_DCDC_P", "path": "Electrical", "fmt": { "len": 16, "max": 65535, "unit": "watts" }, "name": "14 V converter power"}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "3022"}, "freq": 10,
+  "signals": [
+    {"id": "R5_OBC_T", "path": "Electrical", "fmt": { "len": 16, "max": 6501.5, "min": -52, "div": 10, "add": -52, "unit": "celsius" }, "name": "Power electronics temperature", "description": "Read on the charger module. Which stage it belongs to is not known."}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "5000"}, "freq": 5,
+  "signals": [
+    {"id": "R5_AC_V", "path": "Battery.Charging", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "AC mains voltage"}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "5005"}, "freq": 5,
+  "signals": [
+    {"id": "R5_AC_A", "path": "Battery.Charging", "fmt": { "len": 16, "max": 655.34, "min": -655.36, "div": 50, "add": -655.36, "unit": "amps" }, "name": "AC mains current"}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "5009"}, "freq": 5,
+  "signals": [
+    {"id": "R5_OBC_OUT_A", "path": "Battery.Charging", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "amps" }, "name": "On-board charger output current", "description": "Valid during an AC charge only. Reads up to about 2 A when the climate compressor runs."}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "5011"}, "freq": 5,
+  "signals": [
+    {"id": "R5_AC_P", "path": "Battery.Charging", "fmt": { "len": 16, "max": 35535, "min": -30000, "add": -30000, "unit": "watts" }, "name": "AC mains power"}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "5024"}, "freq": 30,
+  "signals": [
+    {"id": "R5_AC_FREQ", "path": "Battery.Charging", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "hertz" }, "name": "AC mains frequency"}
+  ]},
+{ "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "dbg": true, "cmd": {"22": "5032"}, "freq": 10,
+  "signals": [
+    {"id": "R5_PILOT_A", "path": "Battery.Charging", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "amps" }, "name": "Current offered by the wallbox", "description": "Probable. Read with a single wallbox rating."}
+  ]},
+{ "hdr": "DADF", "rax": "DAF1DF", "fcm1": true, "dbg": true, "cmd": {"22": "7091"}, "freq": 30,
+  "signals": [
+    {"id": "R5_INV_V", "path": "Drivetrain", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "High voltage at the inverter", "description": "Probable. Close to the pack voltage each time both were read."}
   ]}
 ]
 }
