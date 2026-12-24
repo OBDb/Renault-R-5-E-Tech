@@ -225,7 +225,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "038E"}, "freq": 30,
   "signals": [
-    {"id": "R5_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilopascal" }, "name": "Atmospheric pressure", "suggestedMetric": "barometricPressure", "description": "Probable. Follows the altitude."}
+    {"id": "R5_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilopascal" }, "name": "Atmospheric pressure", "suggestedMetric": "barometricPressure", "description": "Probable. Falls as the altitude rises, but by less than expected."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "0394"}, "freq": 1,
   "signals": [
