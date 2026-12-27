@@ -24,7 +24,7 @@
     {"id": "R5_VSS_743",             "path": "Movement",  "fmt": {"bix": 72,  "len": 16, "max": 65535,                         "unit": "kilometersPerHour" }, "name": "Vehicle speed",             "suggestedMetric": "speed"},
     {"id": "R5_WATER_T_743",         "path": "Engine",    "fmt": {"bix": 120, "len": 8,  "max": 215,   "min": -40, "add": -40, "unit": "celsius"           }, "name": "Water temperature"}
   ]},
-{ "hdr": "743", "rax": "763", "fcm1": true, "din": "C0", "dbg": true, "cmd": {"21": "11"}, "freq": 1,
+{ "hdr": "743", "rax": "763", "fcm1": true, "din": "C0", "dbg": true, "cmd": {"21": "11"}, "freq": 30,
   "signals": [
     {"id": "R5_OIL_CHANGE_INTERVAL",        "path": "Engine", "fmt": {"bix": 128, "len": 8, "max": 255000, "mul": 1000, "unit": "kilometers" }, "name": "Oil change interval in km"},
     {"id": "R5_OIL_CHANGE_INTERVAL_MONTHS", "path": "Engine", "fmt": {"bix": 136, "len": 8, "max": 255,                 "unit": "scalar"     }, "name": "Oil change interval in months"}
@@ -40,11 +40,11 @@
   "signals": [
     {"id": "R5_ODOMETERS", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometers"}
   ]},
-{ "hdr": "743", "rax": "763", "fcm1": true, "din": "C0", "dbg": true, "cmd": {"21": "19"}, "freq": 1,
+{ "hdr": "743", "rax": "763", "fcm1": true, "din": "C0", "dbg": true, "cmd": {"21": "19"}, "freq": 30,
   "signals": [
     {"id": "R5_OIL_CHANGE_RANGE", "path": "Trips", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Oil change range/current value in km"}
   ]},
-{ "hdr": "743", "rax": "763", "fcm1": true, "din": "C0", "dbg": true, "cmd": {"21": "1A"}, "freq": 1,
+{ "hdr": "743", "rax": "763", "fcm1": true, "din": "C0", "dbg": true, "cmd": {"21": "1A"}, "freq": 30,
   "signals": [
     {"id": "R5_OIL_CHANGE_RANGE_CURRENT", "path": "Trips", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Oil change range/current value in months"}
   ]},
@@ -52,27 +52,27 @@
   "signals": [
     {"id": "R5_DIST_UNITS", "path": "Trips", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "Distance units"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0105"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0105"}, "freq": 3600, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_CONS_MEASUREMENT", "path": "Engine", "fmt": {"bix": 6, "len": 2, "max": 3, "unit": "scalar" }, "name": "Consumption measurement units"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0106"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0106"}, "freq": 3600, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_ADAC_DISPLAY_TYPE", "path": "Engine", "fmt": {"bix": 6, "len": 2, "max": 3, "unit": "scalar" }, "name": "Trip computer display type"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0201"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0201"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_OIL_CHANGE_INTERVAL_KM", "path": "Engine", "fmt": { "len": 16, "max": 40720, "mul": 64, "div": 103, "unit": "miles" }, "name": "Oil change interval in km"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0202"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0202"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_OIL_CHANGE_FREQUENCY", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "unknown" }, "name": "Oil change frequency in days"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0203"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0203"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_OIL_CHANGE_RANGE_CURRENT_KM", "path": "Trips", "fmt": { "len": 16, "max": 40720, "mul": 64, "div": 103, "unit": "miles" }, "name": "Oil change range/current value in km"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0204"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0204"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_OIL_SERVICE_INTERVAL", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "unknown" }, "name": "Oil service interval in days"}
   ]},
@@ -203,7 +203,7 @@
   "signals": [
     {"id": "R5_ODO", "path": "Trips", "fmt": { "len": 32, "max": 429496729.5, "div": 10, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9001"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9001"}, "freq": 10, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_SOC", "path": "Battery", "fmt": { "len": 16, "max": 652, "min": -3, "div": 100, "add": -3, "unit": "percent" }, "name": "Traction battery state of charge, battery controller"}
   ]},
@@ -211,7 +211,7 @@
   "signals": [
     {"id": "R5_DC_BAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "Traction battery state of charge, user", "suggestedMetric": "stateOfCharge", "description": "User state of charge, computed by the battery controller. Not the percentage of the dashboard: the two differ by a few points near empty and near full."}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9003"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9003"}, "freq": 3600, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_DC_BAT_ST_HEALTH", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "DC battery state of health", "suggestedMetric": "stateOfHealth"}
   ]},
@@ -259,7 +259,7 @@
   "signals": [
     {"id": "R5_CHG_P_MAX", "path": "Battery.Charging", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilowatts" }, "name": "Maximum charge power", "description": "Not a ceiling: at times the actual power exceeds it by a few kilowatts in the first minutes of a DC charge."}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9021"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9021"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_1", "path": "Battery.Cells", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 1"}
   ]},
@@ -627,19 +627,19 @@
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_92", "path": "Battery.Cells", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 92"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907F"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "907F"}, "freq": 60,
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_93", "path": "Battery.Cells", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "nullmin": 0, "unit": "volts" }, "name": "Battery cell voltage no. 93"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9081"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "9081"}, "freq": 60,
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_94", "path": "Battery.Cells", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "nullmin": 0, "unit": "volts" }, "name": "Battery cell voltage no. 94"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9082"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "9082"}, "freq": 60,
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_95", "path": "Battery.Cells", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "nullmin": 0, "unit": "volts" }, "name": "Battery cell voltage no. 95"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9083"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "9083"}, "freq": 60,
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_96", "path": "Battery.Cells", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "nullmin": 0, "unit": "volts" }, "name": "Battery cell voltage no. 96"}
   ]},
@@ -725,7 +725,7 @@
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_12", "path": "Battery.Modules", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 12"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91C8"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91C8"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_DC_BAT_CAP", "path": "Battery", "fmt": { "len": 24, "max": 16777, "div": 1000, "unit": "kilowattHours" }, "name": "Traction battery available energy"}
   ]},
@@ -752,7 +752,7 @@
   "signals": [
     {"id": "R5_TRACTION_BAT_INPUT_T", "path": "Battery", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Traction battery input water temperature"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_TOT", "path": "Battery", "fmt": { "len": 32, "max": 134217727, "div": 32, "add": 67108864, "sign": true, "unit": "kilometers" }, "name": "Mileage stored by the battery", "description": "Updated in steps, not continuously. May read lower than the odometer of the car, by an offset of its own."}
   ]},
@@ -772,7 +772,7 @@
   "signals": [
     {"id": "R5_TRACTION_BAT_INTERLOCK", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery interlock"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT",             "path": "Battery.Faults", "fmt": {          "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery overheating"},
     {"id": "R5_CELLS_OVERVOLAGE",         "path": "Battery.Faults", "fmt": {"bix": 1, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too high"},
@@ -827,7 +827,7 @@
   "signals": [
     {"id": "R5_E_REGEN", "path": "Battery", "fmt": { "len": 32, "max": 4294967, "div": 1000, "unit": "kilowattHours" }, "name": "Energy regenerated, total"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9256"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9256"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_CELL_NUMBER_96", "path": "Battery.Faults", "fmt": {"bix": 160, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cell, number 96"},
     {"id": "R5_CELL_NUMBER_95", "path": "Battery.Faults", "fmt": {"bix": 161, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cell, number 95"},
@@ -933,7 +933,7 @@
   "signals": [
     {"id": "R5_ABS_TIME_SINCE_FIRST", "path": "Stats", "fmt": { "len": 24, "max": 16777215, "unit": "minutes" }, "name": "Absolute time since first ignition"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "927A"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "927A"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_SOH_CELL_96", "path": "Battery.Faults", "fmt": {"bix": 160, "len": 1, "max": 1, "unit": "scalar" }, "name": "State of health cell 96"},
     {"id": "R5_SOH_CELL_95", "path": "Battery.Faults", "fmt": {"bix": 161, "len": 1, "max": 1, "unit": "scalar" }, "name": "State of health cell 95"},
@@ -1036,7 +1036,7 @@
   "signals": [
     {"id": "R5_TRACTION_BAT_CURRENT", "path": "Battery", "fmt": { "len": 32, "max": 2147483, "min": -2147483, "mul": -1, "div": 1000, "sign": true, "unit": "amps" }, "name": "Traction battery, current", "suggestedMetric": "tractionBatteryCurrent"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "F1A0"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "F1A0"}, "freq": 3600, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_FAULT_FINDING", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Fault finding version"}
   ]},
