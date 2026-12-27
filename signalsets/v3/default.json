@@ -96,28 +96,28 @@
   "signals": [
     {"id": "R5_FLI_DISPLAYED", "path": "Fuel", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "liters" }, "name": "Fuel level displayed"}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4B0B"}, "freq": 1,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "dbg": true, "cmd": {"22": "4B0B"}, "freq": 0.25,
   "signals": [
-    {"id": "R5_LAT_ACCEL", "path": "Movement", "fmt": { "len": 8, "max": 2.56, "min": -2.54, "div": 50, "add": -2.54, "unit": "gravity" }, "name": "Lateral acceleration", "suggestedMetric": "lateralAcceleration", "description": "Layout from the Zoe, same reply length. Not checked on this car: neither the scale nor the side that reads positive."}
+    {"id": "R5_LAT_ACCEL", "path": "Movement", "fmt": { "len": 8, "max": 2.55, "min": -2.54, "div": 50, "add": -2.54, "unit": "gravity" }, "name": "Lateral acceleration", "description": "Neither the scale nor the side that reads positive is checked."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "0129"}, "freq": 5,
   "signals": [
-    {"id": "R5_12V_V", "path": "Electrical", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "volts" }, "name": "12 V network voltage", "suggestedMetric": "starterBatteryVoltage"}
+    {"id": "R5_12V_V", "path": "Electrical", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "volts" }, "name": "Low voltage network voltage", "suggestedMetric": "starterBatteryVoltage"}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "01F0"}, "freq": 0.25,
   "signals": [
     {"id": "R5_VSS_01F0", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "020D"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "020D"}, "freq": 0.25,
   "signals": [
-    {"id": "R5_GEAR_SELECTOR", "path": "Control", "name": "Gear selector", "description": "There is no P position. Reads neutral whenever the car is off, asleep or charging.", "suggestedMetric": "gearSelector", "fmt": {"len": 8, "map": {
+    {"id": "R5_GEAR_SELECTOR", "path": "Transmission", "name": "Gear selector", "description": "There is no P position. Reads neutral whenever the car is off, asleep or charging.", "suggestedMetric": "gearSelector", "fmt": {"len": 8, "map": {
           "2": { "description": "Reverse", "value": "REVERSE" },
           "3": { "description": "Neutral", "value": "NEUTRAL" },
           "4": { "description": "Drive",   "value": "DRIVE" }
         }}
     }
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "0291"}, "freq": 0.5,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "0291"}, "freq": 0.25,
   "signals": [
     {"id": "R5_LONG_ACCEL", "path": "Movement", "fmt": { "len": 8, "max": 12.8, "min": -12.7, "mul": -1, "div": 10, "sign": true, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration", "suggestedMetric": "longitudinalAcceleration", "description": "Computed by the car from its speed, so the slope does not count."}
   ]},
@@ -138,7 +138,7 @@
   "signals": [
     {"id": "R5_HVBAT_CAPACITY", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "kilowattHours" }, "name": "Usable energy at 100 % user state of charge", "suggestedMetric": "tractionBatteryCapacity", "description": "Whole kWh. Rises with the battery temperature."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "0338"}, "freq": 2,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "0338"}, "freq": 1,
   "signals": [
     {"id": "R5_CRUISE_ACTIVE", "path": "Cruise control", "fmt": {"bix": 5, "len": 2, "max": 1, "add": -2, "unit": "noyes" }, "name": "Cruise control regulating", "suggestedMetric": "cruiseActive", "description": "The byte is a list of states: 0 off, 3 selected, 6 regulating, 4 suspended, 8 transient. Of the states seen, only 6 reads as yes."}
   ]},
@@ -173,11 +173,11 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "3088"}, "freq": 5,
   "signals": [
-    {"id": "R5_CHARGING_DC", "path": "Battery.Charging", "fmt": { "len": 8, "max": 1, "unit": "noyes" }, "name": "DC fast charging"}
+    {"id": "R5_CHARGING_DC", "path": "Battery.Charging", "fmt": { "len": 8, "max": 1, "unit": "noyes" }, "name": "Fast charging"}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "3186"}, "freq": 60,
   "signals": [
-    {"id": "R5_V2L_LIMIT", "path": "Battery.Charging", "fmt": { "len": 8, "max": 100, "unit": "percent" }, "name": "V2L discharge limit", "description": "Setting shown on the screen of the car. Whether V2L stops at that displayed percentage was not tested."}
+    {"id": "R5_V2L_LIMIT", "path": "Battery.Charging", "fmt": { "len": 8, "max": 100, "unit": "percent" }, "name": "Vehicle-to-load discharge limit", "description": "Setting shown on the screen of the car. Whether V2L stops at that displayed percentage was not tested."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "502C"}, "freq": 5,
   "signals": [
@@ -189,9 +189,9 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "F446"}, "freq": 30,
   "signals": [
-    {"id": "R5_OUTSIDE_T", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Outside temperature"}
+    {"id": "R5_AAT", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Outside temperature"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "F4A6"}, "freq": 60,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "F4A6"}, "freq": 30,
   "signals": [
     {"id": "R5_ODO", "path": "Trips", "fmt": { "len": 32, "max": 429496729.5, "div": 10, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
@@ -656,18 +656,18 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "912F"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
-    {"id": "R5_T_SENS_MODULE_N_12", "path": "Battery.Faults", "fmt": {"bix": 20, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #12", "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_11", "path": "Battery.Faults", "fmt": {"bix": 21, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #11", "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_10", "path": "Battery.Faults", "fmt": {"bix": 22, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #10", "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_9",  "path": "Battery.Faults", "fmt": {"bix": 23, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #9",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_8",  "path": "Battery.Faults", "fmt": {"bix": 24, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #8",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_7",  "path": "Battery.Faults", "fmt": {"bix": 25, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #7",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_6",  "path": "Battery.Faults", "fmt": {"bix": 26, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #6",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_5",  "path": "Battery.Faults", "fmt": {"bix": 27, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #5",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_4",  "path": "Battery.Faults", "fmt": {"bix": 28, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #4",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_3",  "path": "Battery.Faults", "fmt": {"bix": 29, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #3",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_2",  "path": "Battery.Faults", "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #2",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_1",  "path": "Battery.Faults", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #1",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."}
+    {"id": "R5_T_SENS_MODULE_N_12", "path": "Battery.Faults", "fmt": {"bix": 20, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #12", "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_11", "path": "Battery.Faults", "fmt": {"bix": 21, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #11", "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_10", "path": "Battery.Faults", "fmt": {"bix": 22, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #10", "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_9",  "path": "Battery.Faults", "fmt": {"bix": 23, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #9",  "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_8",  "path": "Battery.Faults", "fmt": {"bix": 24, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #8",  "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_7",  "path": "Battery.Faults", "fmt": {"bix": 25, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #7",  "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_6",  "path": "Battery.Faults", "fmt": {"bix": 26, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #6",  "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_5",  "path": "Battery.Faults", "fmt": {"bix": 27, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #5",  "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_4",  "path": "Battery.Faults", "fmt": {"bix": 28, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #4",  "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_3",  "path": "Battery.Faults", "fmt": {"bix": 29, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #3",  "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_2",  "path": "Battery.Faults", "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #2",  "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_1",  "path": "Battery.Faults", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #1",  "description": "Fault flag, not checked. Each sensor may use two bits, so the module number may be wrong."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9131"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
