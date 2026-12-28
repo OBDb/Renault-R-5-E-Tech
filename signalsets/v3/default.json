@@ -48,7 +48,7 @@
   "signals": [
     {"id": "R5_OIL_CHANGE_RANGE_CURRENT", "path": "Trips", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Oil change range/current value in months"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0104"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0104"}, "freq": 30, "dbgfilter": { "from": 2026 },
   "signals": [
     {"id": "R5_DIST_UNITS", "path": "Trips", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "Distance units"}
   ]},
@@ -56,15 +56,15 @@
   "signals": [
     {"id": "R5_CONS_MEASUREMENT", "path": "Engine", "fmt": {"bix": 6, "len": 2, "max": 3, "unit": "scalar" }, "name": "Consumption measurement units"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0106"}, "freq": 3600, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0106"}, "freq": 3600, "dbgfilter": { "from": 2026 },
   "signals": [
     {"id": "R5_ADAC_DISPLAY_TYPE", "path": "Engine", "fmt": {"bix": 6, "len": 2, "max": 3, "unit": "scalar" }, "name": "Trip computer display type"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0201"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0201"}, "freq": 30, "dbgfilter": { "from": 2026 },
   "signals": [
     {"id": "R5_OIL_CHANGE_INTERVAL_KM", "path": "Engine", "fmt": { "len": 16, "max": 40720, "mul": 64, "div": 103, "unit": "miles" }, "name": "Oil change interval in km"}
   ]},
-{ "hdr": "743", "rax": "763", "cmd": {"22": "0202"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2026 },
+{ "hdr": "743", "rax": "763", "cmd": {"22": "0202"}, "freq": 30, "dbgfilter": { "from": 2026 },
   "signals": [
     {"id": "R5_OIL_CHANGE_FREQUENCY", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "unknown" }, "name": "Oil change frequency in days"}
   ]},
@@ -291,7 +291,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "01DE"}, "freq": 5,
   "signals": [
-    {"id": "R5_MOTOR_TRQ_MAX", "path": "Drivetrain", "fmt": { "len": 16, "max": 1023.96875, "min": -1024, "div": 32, "add": -1024, "unit": "newtonMeters" }, "name": "Motor torque limit"}
+    {"id": "R5_MOTOR_TRQ_MAX", "path": "Drivetrain", "fmt": { "len": 16, "max": 1023.9688, "min": -1024, "div": 32, "add": -1024, "unit": "newtonMeters" }, "name": "Motor torque limit"}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "01E8"}, "freq": 5,
   "signals": [
@@ -1272,11 +1272,11 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "924F"}, "freq": 3600,
   "signals": [
-    {"id": "R5_HVBAT_BAL_AH", "path": "Battery", "fmt": { "len": 32, "max": 2097151.999023, "min": -2097152, "div": 1024, "add": -2097152, "unit": "ampereHours" }, "name": "Balancing charge, total", "description": "Not checked against another reading."}
+    {"id": "R5_HVBAT_BAL_AH", "path": "Battery", "fmt": { "len": 32, "max": 2097151.9991, "min": -2097152, "div": 1024, "add": -2097152, "unit": "ampereHours" }, "name": "Balancing charge, total", "description": "Not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "9250"}, "freq": 3600,
   "signals": [
-    {"id": "R5_HVBAT_BAL_H", "path": "Battery", "fmt": { "len": 32, "max": 2097151.999023, "min": -2097152, "div": 1024, "add": -2097152, "unit": "hours" }, "name": "Balancing time, total", "description": "Not checked against another reading."}
+    {"id": "R5_HVBAT_BAL_H", "path": "Battery", "fmt": { "len": 32, "max": 2097151.9991, "min": -2097152, "div": 1024, "add": -2097152, "unit": "hours" }, "name": "Balancing time, total", "description": "Not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9256"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [

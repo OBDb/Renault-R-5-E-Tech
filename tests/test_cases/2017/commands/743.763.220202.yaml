@@ -1,0 +1,20 @@
+command_id: 743.763.220202
+test_cases:
+- expected_values:
+    R5_OIL_CHANGE_FREQUENCY: 24676
+  response: '76307620202606400E3'
+- expected_values:
+    R5_OIL_CHANGE_FREQUENCY: 24677
+  response: '76307620202606500E3'
+- expected_values:
+    R5_OIL_CHANGE_FREQUENCY: 24678
+  response: '76307620202606600E3'
+- expected_values:
+    R5_OIL_CHANGE_FREQUENCY: 24679
+  response: '76307620202606700E3'
+- expected_values:
+    R5_OIL_CHANGE_FREQUENCY: 24680
+  response: '76307620202606800E3'
+- expected_values:
+    R5_OIL_CHANGE_FREQUENCY: 24681
+  response: '76307620202606900E3'
